@@ -1,0 +1,23 @@
+name: Task 2 - Checkout and Run
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: List files
+        run: ls -la
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run a script
+        run: |
+          echo "print('Running from a real file!')" > hello.py
+          python hello.py
